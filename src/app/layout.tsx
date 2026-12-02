@@ -100,12 +100,51 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-slate-50 text-slate-900 antialiased`}>
+      <body
+        className={`${inter.className} flex min-h-screen flex-col bg-slate-50 text-slate-900 antialiased`}
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
-        {children}
+        <div className="flex-1">{children}</div>
+        <footer className="border-t border-slate-200 bg-white px-4 py-6 text-center text-xs text-slate-500 sm:px-6">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 sm:flex-row">
+            <p>
+              © 2026{" "}
+              <a
+                href="https://aabready.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-slate-700 transition hover:text-slate-900"
+              >
+                AABReady
+              </a>{" "}
+              by UDA Apps · 100% Client-Side EU E-Invoice Tools
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <a
+                href="https://aabready.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-slate-800"
+              >
+                Android &amp; App Compliance Tools
+              </a>
+              <span aria-hidden="true" className="text-slate-300">
+                |
+              </span>
+              <a
+                href="https://www.fiverr.com/udara1982?utm_source=eu2027_aabready&utm_medium=footer_link&utm_campaign=dev_support"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-emerald-700 transition hover:text-emerald-800 hover:underline"
+              >
+                Need Custom Web or App Development? Hire on Fiverr →
+              </a>
+            </div>
+          </div>
+        </footer>
       </body>
     </html>
   );
